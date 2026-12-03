@@ -69,7 +69,13 @@ const portraitSizes = "(min-width: 64rem) 14rem, 5rem"
             <span class="font-bold text-typo-high" data-available-now={facts.availableNow}
               >{availability}</span
             >
-            <span class="mt-0.5 text-sm text-typo-medium">{facts.availabilityNote}</span>
+            {
+              !isAvailableNow() && (
+                <span class="mt-0.5 text-sm text-typo-medium" data-availability-note>
+                  {facts.availabilityNote}
+                </span>
+              )
+            }
           </p>
         </div>
 
@@ -112,7 +118,13 @@ const portraitSizes = "(min-width: 64rem) 14rem, 5rem"
             ></span>
             <span data-available-now={facts.availableNow}>{availability}</span>
           </p>
-          <p class="mt-1 pl-5 text-sm text-typo-medium">{facts.availabilityNote}</p>
+          {
+            !isAvailableNow() && (
+              <p class="mt-1 pl-5 text-sm text-typo-medium" data-availability-note>
+                {facts.availabilityNote}
+              </p>
+            )
+          }
         </div>
 
         <dl class="flex flex-col gap-6">
@@ -224,6 +236,8 @@ const portraitSizes = "(min-width: 64rem) 14rem, 5rem"
     for (const availability of document.querySelectorAll<HTMLElement>("[data-available-now]")) {
       availability.textContent = availability.dataset.availableNow ?? ""
     }
+    // --- "On request" already says to ask, so the note below it goes
+    for (const note of document.querySelectorAll("[data-availability-note]")) note.remove()
   }
 
   const assistant = document.querySelector<HTMLElement>(".ec-about-assistant")!

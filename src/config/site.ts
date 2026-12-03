@@ -34,7 +34,7 @@ export const siteConfig = {
   // --- First day free for a new project. The about page and Pixel-Ercan read it;
   // once the day has passed, both say "on request" (src/data/availability.ts).
   // Change it here and nowhere else.
-  availableFrom: "2026-12-01",
+  availableFrom: "2027-01-01",
 } as const
 
 export type SiteConfig = typeof siteConfig
