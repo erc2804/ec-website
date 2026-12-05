@@ -2,8 +2,8 @@
 // --- A native modal dialog: a title, a close button and a body that scrolls on
 // its own. Any button with data-dialog-open set to the dialog's id opens it.
 // Focus moves in, Escape and a click on the dimmed page beside the card close
-// it, and focus returns to the button. Once the body has scrolled, a line
-// marks where the head ends.
+// it, and focus returns to the button. While it is open the page behind it
+// does not scroll. Once the body has scrolled, a line marks where the head ends.
 import { IconX } from "@tabler/icons-astro"
 import { useTranslations } from "../../i18n"
 
@@ -43,6 +43,13 @@ const titleId = `${id}Title`
 </dialog>
 
 <style>
+  /* --- The page behind an open dialog stays where it is. The gutter keeps the
+     layout from jumping sideways when the scrollbar goes. --- */
+  :global(html):has(.ec-dialog:modal) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
   .ec-dialog {
     width: min(36rem, calc(100% - 2rem));
     max-height: min(85dvh, 44rem);
